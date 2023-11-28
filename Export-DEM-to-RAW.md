@@ -1,3 +1,5 @@
+# Script
+
 ```python
 import subprocess
 
@@ -12,11 +14,14 @@ def main(cmd):
 main(TEMP_CMD)
 ```
 
+
+# Placeholder explanations
 - `[min_height]` should be replaced with the lowest elevation in your DEM, minus 100-200m to provide space for tunnels
 - `[max_height]` should be `[min_height]` + 4096
 - `[source_file]` should be replaced with the file path of the DEM you want to convert
 - `[destination_file]` should be replaced with where you want to save the file
 
+# Partial script generation
 You can generate the majority of `TEMP_CMD` by adding the `-scale` and `-outsize` parameters as Additional command-line options from the Translate (Convert Format) dialog:
 - Select `Raster -> Conversion -> Translate (Convert Format)`
 - Add the parameters to the Additional command-line parameters field
@@ -24,3 +29,9 @@ You can generate the majority of `TEMP_CMD` by adding the `-scale` and `-outsize
 - Click the three dots next to the Converted field to choose a place to save the output to disk (choose `.png`)
 - Copy the resulting `gdal_translate` command from the GDAL/OGR console call text box
 - Change the `-of` parameter to `ENVI` and and the extension on the output to `.raw`
+
+# How to run
+- Click the Python logo at the top of the Processing Toolbox (right hand side)
+- Create New Script
+- Paste in and change the placeholder parameters
+- Click run
