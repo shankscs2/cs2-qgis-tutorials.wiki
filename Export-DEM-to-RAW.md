@@ -8,6 +8,8 @@ def export(cmd):
 
 def main(cmd):
     export(cmd)
+
+main(TEMP_CMD)
 ```
 
 - `[min_height]` should be replaced with the lowest elevation in your DEM, minus 100-200m to provide space for tunnels
