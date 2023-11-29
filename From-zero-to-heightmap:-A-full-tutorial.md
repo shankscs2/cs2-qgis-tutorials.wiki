@@ -269,6 +269,8 @@ That's it. You should have a heightmap file and an overlay file that will fit pe
 
 This is effectively the minimum to produce a heightmap. There is additional processing that can be done in QGIS (e.g., adding bathymetry data for sea floor detail, burning streams for better hydrology, burning lakes and other bodies of water), but those are outside of the scope of this tutorial. 
 
+If you've made it this far, consider joining this [Cities: Skylines Modding](https://discord.gg/JbmmWQUcuV) Discord server. There are channels dedicated to QGIS/map making where you can ask questions and share your creations. 
+
 Thanks to AmiPolizeiFunk and Truck from that server for collaborating on creating maps using QGIS, and providing insight and feedback on the methods presented in this tutorial. 
 
 Map services and data available from U.S. Geological Survey, National Geospatial Program.
