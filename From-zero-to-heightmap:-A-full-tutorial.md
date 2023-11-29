@@ -185,6 +185,10 @@ After reprojecting the total buffer back in to 4326, you should have a new squar
 | Y min | 40.1767258604102224 |
 
 ## Downloading DEMs based on our extent
+
+>[!WARNING]
+> DEM files are large (300MB+ each as this resolution). The total download size resulting from this section is **greater than 15.3GB**. Please ensure you are able to download this quantity of data before continuing.
+
 Navigate back to the [USGS National Map downloader](https://apps.nationalmap.gov/downloader/), and make sure the same options as before are selected (just Elevation Products and 1 meter DEM). Click on Enter Coords next to Area of interest, and fill in the resulting form with the four points noted from the layer properties above. If done correctly, it should draw an extent on the map as in the last screenshot: 
 
 ![enter-coords-usgs](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/657c2ff0-f105-4a59-9e70-01b203b0c1d1)
