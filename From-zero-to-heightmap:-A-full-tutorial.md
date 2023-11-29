@@ -237,8 +237,36 @@ And in the resulting dialog:
 >[!NOTE]
 > The clipping process may take a while to run. Just let QGIS work on it and it will tell you when it's complete.
 
+>[!NOTE]
+> This will create a DEM that covers the total map area. If you wish to create one that only covers the playable area, select buffer-playable in step 1 above.
+
 If you have followed the steps, you should have a layer called pitt-dem that fits exactly inside of the buffer-total vector layer. Congratulations, you've created the DEM necessary to convert to a heightmap for use in Cities: Skylines II! Now we can get to converting it into the proper format.
 
 # Converting to RAW
-As of the writing of this tutorial, I have had the most luck with converting heightmaps into the RAW format. See []
+As of the writing of this tutorial, I have had the most luck with converting heightmaps into the RAW format. See [Export DEM to RAW](https://github.com/shankscs2/cs2-qgis-tutorials/wiki/Export-DEM-to-RAW) for instructions on how to export to RAW. 
 
+# Creating an overlay
+Rick click the OpenStreetMap layer in the Layers panel and select Export -> Save As. In the resulting dialog:
+1. Uncheck Create VRT
+2. Click the three dots next to File name and provide a file name
+3. Change the CRS to the Project CRS 26917
+4. Click the Layer next to Calculate From and select buffer-playable
+5. Click the Columns radio button and enter 16,384 (or your desired resolution for the overlay)
+>[!TIP]
+> The greyed out Horizontal boxes should show values that are equal to each other if you are in the correct CRS. If these values are different, check the CRS again.
+6. Uncheck Add saved file to map
+7. Click OK
+
+This process will also take a while. Give QGIS plenty of time and it will eventually finish up. You'll then need to convert the heightmap to PNG. I suggest using high compression (PNG has lossless compression) because the resulting TIF is very large (800MB+).
+
+
+# The End
+That's it. You should have a heightmap file and an overlay file that will fit perfectly in the dimensions of Cities: Skylines II. 
+
+This is effectively the minimum to produce a heightmap. There is additional processing that can be done in QGIS (e.g., adding bathymetry data for sea floor detail, burning streams for better hydrology, burning lakes and other bodies of water), but those are outside of the scope of this tutorial. 
+
+If you've made it this far, consider joining this [Cities: Skylines Modding](https://discord.gg/APk6csK6dE) Discord server. There are channels dedicated to QGIS/map making where you can ask questions and share your creations. 
+
+Thanks to AmiPolizeiFunk and Truck from that server for collaborating on creating maps using QGIS, and providing insight and feedback on the methods presented in this tutorial. 
+
+Map services and data available from U.S. Geological Survey, National Geospatial Program.
