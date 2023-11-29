@@ -137,7 +137,7 @@ You should now have a new layer called center-projected in your Map Canvas. It w
 
 # Create total and playable area buffers
 >[!NOTE]
-> The follow steps are repeated twice, with the only difference being the meter value entered in the Distance field. I will only list the steps once
+> The following steps are repeated twice, with the only difference being the meter value entered in the Distance field. I will only list the steps once
 
 With the center-projected layer selected, navigate to `Vector -> Geoprocesing Tools -> Buffer`
 
@@ -162,5 +162,10 @@ After you done this, your Map Canvas should look like this:
 
 ![after-buffer-check](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/3ac5ae6e-44ab-4e78-9aa3-760df2b74eae)
 
+# Download DEMs from USGS
+Before we can go to USGS to download data, we need to find the coordinates for the extent of our total area buffer. At the moment, this layer is in a projected coordinate system, which does not have latitude and longitude.
+
+## Gather geographic coordinates for the total area buffer
+The USGS downloader allows us to enter specific latitude and longitude coordinates to define the extent we want to search in (will be covered later). To gather this data, we will reproject the buffer-total layer back in EPSG:4326 (I am excluding screenshots as the process is the same as [reprojecting the center point](#reprojecting-the-center-point)). With the buffer-total layer selected:
 
 
