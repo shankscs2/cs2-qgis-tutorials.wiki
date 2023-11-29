@@ -197,4 +197,4 @@ Navigate back to the [USGS National Map downloader](https://apps.nationalmap.gov
 Click Search Products. There should be 49 results. Click the Cart icon at the top of the page to add all of the files to your cart. Navigate to the Cart tab, click the TXT icon to download a text file containing the links to the file, and then follow the instructions in the uGet Instructions link from USGS. 
 
 >[!TIP] 
-> Links to each individual file are also provided [in this repository].
+> Links to each individual file are also provided [in this repository](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/data.txt). uGet instructions are located [here](https://apps.nationalmap.gov/uget-instructions/index.html). You can, of course, download each file manually but that is a lot of clicking and margin for error.
