@@ -84,7 +84,58 @@ We now have a center point at the exact coordinates we want. In the next section
 >[!NOTE]
 > This section is a little bit circular. In order to project the center point into the proper coordinate system, we need to know the projected CRS our project will ultimately use. To accomplish this we'll do an exploratory download and import of a single DEM tile to find the proper CRS.
 
+## Downloading a sample tile from USGS National Map
+
+>[!WARNING]
+> DEM files are quite large, the exploratory tile we're downloading is 315MB. Ensure you have enough disk space to download all of the DEM tiles in the directory you've chosen for your project.
 
 
+- Navigate to the [USGS National Map downloader](https://apps.nationalmap.gov/downloader/) and zoom in to Pittsburgh
+- On the left-hand side check Elevation Products, and uncheck everything except for 1 meter DEM, and click Search Products
 
- 
+![usgs-downloader](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/2bbed8e3-d5a0-4fe8-8b09-23563412c0e9)
+- Click the Download Link (TIF) for the `USGS 1 Meter 17 x58y448 PA_WesternPA_2019_D20` file ([direct link](https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_WesternPA_2019_D20/TIFF/USGS_1M_17_x58y448_PA_WesternPA_2019_D20.tif))
+- After the file has finished downloading, locate it in your downloads, and drag and drop it in to the QGIS project
+>[!NOTE]
+> When you drag the file in to QGIS you may get a series of pop-ups saying multiple transformations are possible. This is okay. QGIS is trying to figure out how to show you your layers in a logical way. You can click OK to each of these pop-ups, and we'll correct the project CRS in the next step.
+
+In the layers panel, hover over the new USGS layer, and take note of the EPSG it lists (26917):
+
+![epsg-exploration](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/f22df39e-19bc-4833-b815-3fff60115149)
+
+- After taking note of the EPSG, right click on the layer and select Remove Layer. You can then delete this file from your downloads (we'll re-download it later with all of the needed tiles)
+
+## Changing the project CRS
+In the far bottom right corner of the QGIS application, there is a button that displays the project CRS ![project-crs](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/95dfc768-3ee9-4881-bc6a-5f91ee10772e), click on this button
+
+In the Project Properties dialog that pops up:
+1. Type `26917` in the Filter field
+2. In the Predefined Coordinate Reference Systems box (second on the dialog), click the carrot next to Projected, and again next to Universal Transverse Mercator
+3. Select NAD83 / UTM zone 17N EPSG: 26917
+4. Click OK
+>[!NOTE]
+> You may get another pop-up about multiple transformations. Again just click OK. This is only changing the way your point layer appears, but not the data. Since it is just a point, there should be no distortion.
+
+![change-project-crs](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/9fe5e7e3-5b91-4bd8-a907-ca2b94496735)
+
+Your layers panel should now just have two layers, OpenStreetMap and center-geo.
+
+## Reprojecting the center point
+With the center-geo layer selected, navigate to `Vector -> Data Management Tools -> Reproject Layer...`: 
+
+![reproject-vector-layer](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/87c09220-4237-413c-94ed-c20256fb3524)
+
+And in the resulting dialog:
+1. Ensure the Input layer is center-geo
+2. Set the Target CRS to Project CRS: EPSG:26917 - NAD83 / UTM zone 17N
+3. Click the three dots next to the Reprojected field and save the new layer to disk as `center-projected`
+4. Click run
+
+![reproject-vector-dialog](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/cda09333-32b8-4bd3-b34e-dab51e09a9a6)
+
+You should now have a new layer called center-projected in your Map Canvas. It will be directly on top of the center-geo (which you can check by toggling the eye icon next to each layer)
+
+# Create total and playable area buffers
+>[!NOTE]
+> The follow steps are repeated twice, with the only difference being the meter value entered in the Distance field. I will only list the steps once
+
