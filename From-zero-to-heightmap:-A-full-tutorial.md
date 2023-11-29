@@ -139,3 +139,28 @@ You should now have a new layer called center-projected in your Map Canvas. It w
 >[!NOTE]
 > The follow steps are repeated twice, with the only difference being the meter value entered in the Distance field. I will only list the steps once
 
+With the center-projected layer selected, navigate to `Vector -> Geoprocesing Tools -> Buffer`
+
+![buffer-center](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/e8e950d7-532f-496b-9e63-790812061edb)
+
+
+And in the resulting dialog:
+1. Enter `7168` in the Distance field (half of playable side length, `28672` for total playable)
+2. Change End cap style to Square
+3. Change Join style to Miter
+4. Select the three dots next to the Buffered field to save to disk. I name them `buffer-playable` and `buffer-total`
+5. Click Run
+
+![buffer-center-dialog](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/41babdeb-3f41-4f46-ae9f-f291dae51dd6)
+
+Repeat the same process for the total buffer (using `28672` for Distance). Once you have the buffer-total layer, select in the Layers panel and click Zoom To Layer.
+
+>[!TIP]
+> The default style of buffers is filled. I like to change this to just an outline so I can see what's inside of the buffer. To do this, double click the layer in the Layers panel to bring up the layers properties, select symbology, and click one of the outline options.
+
+After you done this, your Map Canvas should look like this:
+
+![after-buffer-check](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/3ac5ae6e-44ab-4e78-9aa3-760df2b74eae)
+
+
+
