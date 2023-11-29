@@ -57,7 +57,7 @@ In the resulting New GeoPackage Layer dialog:
 >[!NOTE]
 > Using EPSG:4326 for the geographic center point ensures that we can enter exact latitude and longitude coordinates for our center point. Later in the tutorial, we will convert this into a layer that allows the use of meters for measurement.
 
-![geopkg-dialog](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/f8984008-67c8-4993-997d-b973938969c9)
+![geopkg-dialog](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/geopkg-dialog.png)
 
 There should now be a new layer in your project called center-geo, located in the Layers panel:
 
