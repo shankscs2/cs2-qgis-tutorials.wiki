@@ -167,5 +167,34 @@ Before we can go to USGS to download data, we need to find the coordinates for t
 
 ## Gather geographic coordinates for the total area buffer
 The USGS downloader allows us to enter specific latitude and longitude coordinates to define the extent we want to search in (will be covered later). To gather this data, we will reproject the buffer-total layer back in EPSG:4326 (I am excluding screenshots as the process is the same as [reprojecting the center point](#reprojecting-the-center-point)). With the buffer-total layer selected:
+- Navigate to `Vector -> Data Management Tools -> Reproject Layer...`
+- Target CRS = 4326
+- Run
+>[!TIP]
+> Saving this layer is optional. I usually delete it later since we will have the DEMs after we're done with this layer. If you wish to keep the data for the geographic coordinates of the total buffer, save this layer as well.
+
+After reprojecting the total buffer back in to 4326, you should have a new square that directly overlaps the buffer-total layer. Double click on the reprojected layer to bring up the Layer Properties, and click on Information. From the layer properties, we want to note down the Extent data points from the Information from provider section:
+
+![geo-extent-coords](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/2cc96d8a-04c2-4f20-96ee-9f5752e97bfd)
+
+| Data point | Coordinate |
+| --- | --- |
+| X max | -79.6529436022170501 |
+| X min | -80.3366702976681921 |
+| Y max | 40.6991273767721822 |
+| Y min | 40.1767258604102224 |
+
+## Downloading DEMs based on our extent
+Navigate back to the [USGS National Map downloader](https://apps.nationalmap.gov/downloader/), and make sure the same options as before are selected (just Elevation Products and 1 meter DEM). Click on Enter Coords next to Area of interest, and fill in the resulting form with the four points noted from the layer properties above. If done correctly, it should draw an extent on the map as in the last screenshot: 
+
+![enter-coords-usgs](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/657c2ff0-f105-4a59-9e70-01b203b0c1d1)
+
+![coords-entered](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/30e1d579-d322-4261-a84a-0d288d52217f)
+
+![usgs-extent](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/2c8cfef7-3844-4821-9c07-7f59e43f39db)
 
 
+Click Search Products. There should be 49 results. Click the Cart icon at the top of the page to add all of the files to your cart. Navigate to the Cart tab, click the TXT icon to download a text file containing the links to the file, and then follow the instructions in the uGet Instructions link from USGS. 
+
+>[!TIP] 
+> Links to each individual file are also provided [in this repository].
