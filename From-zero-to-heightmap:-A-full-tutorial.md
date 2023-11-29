@@ -194,7 +194,11 @@ Navigate back to the [USGS National Map downloader](https://apps.nationalmap.gov
 ![usgs-extent](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/2c8cfef7-3844-4821-9c07-7f59e43f39db)
 
 
-Click Search Products. There should be 49 results. Click the Cart icon at the top of the page to add all of the files to your cart. Navigate to the Cart tab, click the TXT icon to download a text file containing the links to the file, and then follow the instructions in the uGet Instructions link from USGS. 
+Click Search Products. There should be 49 results. Click the Cart icon at the top of the page to add all of the files to your cart. Navigate to the Cart tab, click the TXT icon to download a text file containing the links to the file, and then follow the instructions in the uGet Instructions link from USGS. I downloaded them into the src folder in the file tree from [above](#project-setup).
 
 >[!TIP] 
 > Links to each individual file are also provided [in this repository](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/data.txt). uGet instructions are located [here](https://apps.nationalmap.gov/uget-instructions/index.html). You can, of course, download each file manually but that is a lot of clicking and margin for error.
+
+After your DEM tiles have finished downloading, the buffer-total that was reprojected above can be deleted (i.e., vector layer that is in EPSG:4326).
+
+# Build Virtual Raster from DEM source files
