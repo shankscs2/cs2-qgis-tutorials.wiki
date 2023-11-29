@@ -202,3 +202,43 @@ Click Search Products. There should be 49 results. Click the Cart icon at the to
 After your DEM tiles have finished downloading, the buffer-total that was reprojected above can be deleted (i.e., vector layer that is in EPSG:4326).
 
 # Build Virtual Raster from DEM source files
+Navigate to `Raster -> Miscellaneous -> Build Virtual Raster...`:
+
+![virtual-raster](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/7dd2a216-0bc1-409f-b9f8-d73c8a2b965e)
+
+And in the resulting dialog:
+1. Click on the three dots next to the Input Layers field
+2. Select Add Files
+3. Select all of the DEM files that were just downloaded from USGS
+4. Click the blue arrow on the top left
+>[!WARNING]
+> I advise not clicking Run from this screen. Building the virtual raster can take some time, and it's best to build and save it at the same time. If you do click run before specifying a save location, you can right click the layer in the Layer panel and save from there.
+5. Click the three dots next to the Virtual field and select a location to save the virtual raster file (I named mine `pitt-vrt`)
+6. Click run
+
+![vrt-dialog](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/76eea217-188f-4f0d-ac18-c72b5a301655)
+
+![vrt-file-selection](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/02b531b8-4cf8-46d1-8170-caa507eb561c)
+
+Building the virtual raster may take some time, depending on your hardware. Once it is finished, it will show up in the Layers panel with the name you provided. I like to still be able to see the buffers, so I click and hold on the `pitt-vrt` layer and drag it below the two buffer layers. 
+
+# Clip virtual raster by total buffer
+With the `pitt-vrt` layer selected, navigate to `Raster -> Extraction -> Clip Raster by Extent...`:
+
+![clip-by-extent](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/a966cff4-acd4-40fd-afec-4e8a52c7e5ff)
+
+And in the resulting dialog:
+1. Clip the dropdown next to the Clipping extent field and select Calculate from Layer, and select the buffer-total vector layer
+2. Click the three dots next to Clipped (extent) and choose a location to save the file. Save as a `.tif` format (it should be the top option). I save mine as `pitt-dem.tif`
+3. Click Run
+
+![clip-dialog](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/3a3eb852-b6d5-44ea-8bc3-0c9399af5081)
+
+>[!NOTE]
+> The clipping process may take a while to run. Just let QGIS work on it and it will tell you when it's complete.
+
+If you have followed the steps, you should have a layer called pitt-dem that fits exactly inside of the buffer-total vector layer. Congratulations, you've created the DEM necessary to convert to a heightmap for use in Cities: Skylines II! Now we can get to converting it into the proper format.
+
+# Converting to RAW
+As of the writing of this tutorial, I have had the most luck with converting heightmaps into the RAW format. See []
+
