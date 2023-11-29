@@ -81,7 +81,8 @@ This will open up the Vertex Editor in the lower left side of the QGIS applicati
 We now have a center point at the exact coordinates we want. In the next section of the tutorial, we will reproject the center and create buffers for the playable and total areas of the map. 
 
 # Reproject center point to Projected Coordinate Reference System
-
+>[!NOTE]
+> This section is a little bit circular. In order to project the center point into the proper coordinate system, we need to know the projected CRS our project will ultimately use. To accomplish this we'll do an exploratory download and import of a single DEM tile to find the proper CRS.
 
 
 
