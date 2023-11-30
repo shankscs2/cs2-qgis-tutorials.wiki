@@ -82,18 +82,40 @@ We now have a center point at the exact coordinates we want. In the next section
 
 # Reproject center point to Projected Coordinate Reference System
 >[!NOTE]
-> This section is a little bit circular. In order to project the center point into the proper coordinate system, we need to know the projected CRS our project will ultimately use. To accomplish this we'll do an exploratory download and import of a single DEM tile to find the proper CRS.
+> This section is a little bit circular. In order to project the center point into the proper coordinate system, we need to know the projected CRS our project will ultimately use. To accomplish this we'll examine the metadata of a single DEM tile in our region of interest to find the proper CRS.
 
-## Downloading a sample tile from USGS National Map
+## Determining your projected CRS
 
->[!WARNING]
-> DEM files are quite large, the exploratory tile we're downloading is 315MB. Ensure you have enough disk space to download all of the DEM tiles in the directory you've chosen for your project.
+To determine our local projected CRS, first we need to identify the specific Universal Transverse Mercator (UTM) **Zone** in which our region of interest lies
 
+- Navigate to mangomap's [What UTM Zone am I in?](https://mangomap.com/robertyoung/maps/69585/what-utm-zone-am-i-in-#) interactive web map and zoom in to Pittsburgh to find our UTM zone: `17N`
+
+Now we will find the specific local projected CRS needed by our USGS DEM tiles within UTM Zone 17N
 
 - Navigate to the [USGS National Map downloader](https://apps.nationalmap.gov/downloader/) and zoom in to Pittsburgh
 - On the left-hand side check Elevation Products, and uncheck everything except for 1 meter DEM, and click Search Products
 
 ![usgs-downloader](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/2bbed8e3-d5a0-4fe8-8b09-23563412c0e9)
+
+- Click the [Info/Metadata](https://www.sciencebase.gov/catalog/item/61a5bf42d34eb622f69755b7) link for the `USGS 1 Meter 17 x58y448 PA_WesternPA_2019_D20` file to find a summary description. We have two key take-aways from this summary:
+> The spatial reference used for tiles of the one-meter DEM within the conterminous United States (CONUS) is Universal Transverse Mercator (UTM) in units of meters, and in conformance with the North American Datum of 1983 (NAD83).
+
+> Each tile is distributed in the UTM Zone in which it lies.
+
+All USGS 3DEP one-meter DEM tiles are conformed spatially to NAD83 for the specific UTM Zone in which a given tile lies. We alread know our UTM Zone is `17N`, so now we have all the information we need to find our ideal CRS for Pittsburgh.
+
+A quick [epsg.io search](https://epsg.io/?q=NAD83+UTM+Zone+17N) for `NAD83 UTM Zone 17` gives us [EPSG:26917](https://epsg.io/26917) "NAD83 / UTM zone 17N"
+
+If you'd like to double-check that this is the ideal CRS to work in, you can review the product metadata:
+
+- From the same [Info/Metadata page](https://www.sciencebase.gov/catalog/item/61a5bf42d34eb622f69755b7) as before, click the [Product Metadata](https://thor-f5.er.usgs.gov/ngtoc/metadata/waf/elevation/1_meter/geotiff/PA_WesternPA_2019_D20/USGS_1M_17_x57y448_PA_WesternPA_2019_D20.xml) link in the Related External Resources section
+- Search for `UTM zone 17N` within the text of this xml file to find `<gridsysn>NAD83 / UTM zone 17N</gridsysn>`
+- "NAD83 / UTM zone 17N" is the exact name of [EPSG:26917](https://epsg.io/26917)
+>[!WARNING]
+> Unfortunately, full product metadata is not available for all USGS 3DEP DEM tiles. If confirming the CRS via metadata inspection is not possible with the particular geodata for your region of interest, you can proceed with the next CRS confirmation method of downloading a tile and verifying CRS in QGIS directly.
+
+If you'd like to *triple*-check that `EPSG:26917` is where we want to end up, you can download the `.tif` file for this DEM tile and check it in QGIS:
+
 - Click the Download Link (TIF) for the `USGS 1 Meter 17 x58y448 PA_WesternPA_2019_D20` file ([direct link](https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_WesternPA_2019_D20/TIFF/USGS_1M_17_x58y448_PA_WesternPA_2019_D20.tif))
 - After the file has finished downloading, locate it in your downloads, and drag and drop it in to the QGIS project
 >[!NOTE]
