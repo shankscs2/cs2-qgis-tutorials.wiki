@@ -61,7 +61,7 @@ In the resulting New GeoPackage Layer dialog:
 
 There should now be a new layer in your project called center-geo, located in the Layers panel:
 
-![center-geo-layer](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/0aceb180-e487-4e4d-8763-e09df5c2ec59)
+![center-geo-layer](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/center-geo-layer.png)
 
 With the center-geo layer selected, navigate to the [Toolbar](https://docs.qgis.org/3.28/en/docs/training_manual/basic_map/overview.html#ls-an-overview-of-the-interface):
 - Click on Toggle Editing ![toggle-editing](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/eccb6f29-de9a-4129-88e0-2579d592a36a), which will allow us to edit the layer
@@ -71,7 +71,7 @@ With the center-geo layer selected, navigate to the [Toolbar](https://docs.qgis.
 
 This will open up the Vertex Editor in the lower left side of the QGIS application: 
 
-![vertex-editor](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/b8102ee9-cf23-4cf9-9c4b-b3ffc73cd8d9)
+![vertex-editor](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/vertex-editor.png)
 
 - Paste in the coordinates for Pittsburgh referenced above
 - Click Save Layer Edits ![save-all-edits](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/e06f4a00-d502-4bcc-a422-144f05d7596c)
@@ -95,7 +95,7 @@ Now we will find the specific local projected CRS needed by our USGS DEM tiles w
 - Navigate to the [USGS National Map downloader](https://apps.nationalmap.gov/downloader/) and zoom in to Pittsburgh
 - On the left-hand side check Elevation Products, and uncheck everything except for 1 meter DEM, and click Search Products
 
-![usgs-downloader](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/2bbed8e3-d5a0-4fe8-8b09-23563412c0e9)
+![usgs-downloader](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/usgs-downloader.png)
 
 - Click the [Info/Metadata](https://www.sciencebase.gov/catalog/item/61a5bf42d34eb622f69755b7) link for the `USGS 1 Meter 17 x58y448 PA_WesternPA_2019_D20` file to find a summary description. We have two key take-aways from this summary:
 > The spatial reference used for tiles of the one-meter DEM within the conterminous United States (CONUS) is Universal Transverse Mercator (UTM) in units of meters, and in conformance with the North American Datum of 1983 (NAD83).
@@ -123,12 +123,12 @@ If you'd like to *triple*-check that `EPSG:26917` is where we want to end up, yo
 
 In the layers panel, hover over the new USGS layer, and take note of the EPSG it lists (26917):
 
-![epsg-exploration](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/f22df39e-19bc-4833-b815-3fff60115149)
+![epsg-exploration](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/epsg-exploration.png)
 
 - After taking note of the EPSG, right click on the layer and select Remove Layer. You can then delete this file from your downloads (we'll re-download it later with all of the needed tiles)
 
 ## Changing the project CRS
-In the far bottom right corner of the QGIS application, there is a button that displays the project CRS ![project-crs](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/95dfc768-3ee9-4881-bc6a-5f91ee10772e), click on this button
+In the far bottom right corner of the QGIS application, there is a button that displays the project CRS ![project-crs](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/project-crs.png), click on this button
 
 In the Project Properties dialog that pops up:
 1. Type `26917` in the Filter field
@@ -138,14 +138,14 @@ In the Project Properties dialog that pops up:
 >[!NOTE]
 > You may get another pop-up about multiple transformations. Again just click OK. This is only changing the way your point layer appears, but not the data. Since it is just a point, there should be no distortion.
 
-![change-project-crs](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/9fe5e7e3-5b91-4bd8-a907-ca2b94496735)
+![change-project-crs](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/change-project-crs.png)
 
 Your layers panel should now just have two layers, OpenStreetMap and center-geo.
 
 ## Reprojecting the center point
 With the center-geo layer selected, navigate to `Vector -> Data Management Tools -> Reproject Layer...`: 
 
-![reproject-vector-layer](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/87c09220-4237-413c-94ed-c20256fb3524)
+![reproject-vector-layer](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/reproject-vector-layer.png)
 
 And in the resulting dialog:
 1. Ensure the Input layer is center-geo
@@ -153,7 +153,7 @@ And in the resulting dialog:
 3. Click the three dots next to the Reprojected field and save the new layer to disk as `center-projected`
 4. Click run
 
-![reproject-vector-dialog](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/cda09333-32b8-4bd3-b34e-dab51e09a9a6)
+![reproject-vector-dialog](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/reproject-vector-dialog.png)
 
 You should now have a new layer called center-projected in your Map Canvas. It will be directly on top of the center-geo (which you can check by toggling the eye icon next to each layer)
 
@@ -163,7 +163,7 @@ You should now have a new layer called center-projected in your Map Canvas. It w
 
 With the center-projected layer selected, navigate to `Vector -> Geoprocesing Tools -> Buffer`
 
-![buffer-center](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/e8e950d7-532f-496b-9e63-790812061edb)
+![buffer-center](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/buffer-center.png)
 
 
 And in the resulting dialog:
@@ -173,7 +173,7 @@ And in the resulting dialog:
 4. Select the three dots next to the Buffered field to save to disk. I name them `buffer-playable` and `buffer-total`
 5. Click Run
 
-![buffer-center-dialog](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/41babdeb-3f41-4f46-ae9f-f291dae51dd6)
+![buffer-center-dialog](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/buffer-center-dialog.png)
 
 Repeat the same process for the total buffer (using `28672` for Distance). Once you have the buffer-total layer, select in the Layers panel and click Zoom To Layer.
 
@@ -182,7 +182,7 @@ Repeat the same process for the total buffer (using `28672` for Distance). Once 
 
 After you done this, your Map Canvas should look like this:
 
-![after-buffer-check](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/3ac5ae6e-44ab-4e78-9aa3-760df2b74eae)
+![after-buffer-check](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/after-buffer-check.png)
 
 # Download DEMs from USGS
 Before we can go to USGS to download data, we need to find the coordinates for the extent of our total area buffer. At the moment, this layer is in a projected coordinate system, which does not have latitude and longitude.
@@ -197,7 +197,7 @@ The USGS downloader allows us to enter specific latitude and longitude coordinat
 
 After reprojecting the total buffer back in to 4326, you should have a new square that directly overlaps the buffer-total layer. Double click on the reprojected layer to bring up the Layer Properties, and click on Information. From the layer properties, we want to note down the Extent data points from the Information from provider section:
 
-![geo-extent-coords](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/2cc96d8a-04c2-4f20-96ee-9f5752e97bfd)
+![geo-extent-coords](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/geo-extent-coords.png)
 
 | Data point | Coordinate |
 | --- | --- |
@@ -213,11 +213,11 @@ After reprojecting the total buffer back in to 4326, you should have a new squar
 
 Navigate back to the [USGS National Map downloader](https://apps.nationalmap.gov/downloader/), and make sure the same options as before are selected (just Elevation Products and 1 meter DEM). Click on Enter Coords next to Area of interest, and fill in the resulting form with the four points noted from the layer properties above. If done correctly, it should draw an extent on the map as in the last screenshot: 
 
-![enter-coords-usgs](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/657c2ff0-f105-4a59-9e70-01b203b0c1d1)
+![enter-coords-usgs](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/enter-coords-usgs.png)
 
-![coords-entered](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/30e1d579-d322-4261-a84a-0d288d52217f)
+![coords-entered](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/coords-entered.png)
 
-![usgs-extent](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/2c8cfef7-3844-4821-9c07-7f59e43f39db)
+![usgs-extent](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/usgs-extent.png)
 
 
 Click Search Products. There should be 49 results. Click the Cart icon at the top of the page to add all of the files to your cart. Navigate to the Cart tab, click the TXT icon to download a text file containing the links to the file, and then follow the instructions in the uGet Instructions link from USGS. I downloaded them into the src folder in the file tree from [above](#project-setup).
@@ -230,7 +230,7 @@ After your DEM tiles have finished downloading, the buffer-total that was reproj
 # Build Virtual Raster from DEM source files
 Navigate to `Raster -> Miscellaneous -> Build Virtual Raster...`:
 
-![virtual-raster](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/7dd2a216-0bc1-409f-b9f8-d73c8a2b965e)
+![virtual-raster](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/virtual-raster.png)
 
 And in the resulting dialog:
 1. Click on the three dots next to the Input Layers field
@@ -242,23 +242,23 @@ And in the resulting dialog:
 5. Click the three dots next to the Virtual field and select a location to save the virtual raster file (I named mine `pitt-vrt`)
 6. Click run
 
-![vrt-dialog](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/76eea217-188f-4f0d-ac18-c72b5a301655)
+![vrt-dialog](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/vrt-dialog.png)
 
-![vrt-file-selection](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/02b531b8-4cf8-46d1-8170-caa507eb561c)
+![vrt-file-selection](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/vrt-file-selection.png)
 
 Building the virtual raster may take some time, depending on your hardware. Once it is finished, it will show up in the Layers panel with the name you provided. I like to still be able to see the buffers, so I click and hold on the `pitt-vrt` layer and drag it below the two buffer layers. 
 
 # Clip virtual raster by total buffer
 With the `pitt-vrt` layer selected, navigate to `Raster -> Extraction -> Clip Raster by Extent...`:
 
-![clip-by-extent](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/a966cff4-acd4-40fd-afec-4e8a52c7e5ff)
+![clip-by-extent](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/clip-by-extent.png)
 
 And in the resulting dialog:
 1. Clip the dropdown next to the Clipping extent field and select Calculate from Layer, and select the buffer-total vector layer
 2. Click the three dots next to Clipped (extent) and choose a location to save the file. Save as a `.tif` format (it should be the top option). I save mine as `pitt-dem.tif`
 3. Click Run
 
-![clip-dialog](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/3a3eb852-b6d5-44ea-8bc3-0c9399af5081)
+![clip-dialog](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/clip-dialog.png)
 
 >[!NOTE]
 > The clipping process may take a while to run. Just let QGIS work on it and it will tell you when it's complete.
