@@ -21,6 +21,9 @@ main(TEMP_CMD)
 - `[source_file]` should be replaced with the file path of the DEM you want to convert
 - `[destination_file]` should be replaced with where you want to save the file
 
+>[!IMPORTANT]
+> The `subprocess` command is splitting the commands on spaces, so avoid space in the file paths that this command is running on. If you have space in your file path, it will not work.
+
 # Partial script generation
 You can generate the majority of `TEMP_CMD` by adding the `-scale` and `-outsize` parameters as Additional command-line options from the Translate (Convert Format) dialog:
 - Select `Raster -> Conversion -> Translate (Convert Format)`
