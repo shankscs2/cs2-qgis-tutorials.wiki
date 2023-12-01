@@ -32,7 +32,7 @@ In order to keep the files organized.
 
 From the Browser panel, expand the XYZ Tiles source, and double click OpenStreetMap to add an OSM layer to the project. This will be helpful in checking the center point we create in the next steps, and for generating an overlay later.
 
-![add-osm](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/79dd588e-f3df-4359-8c22-13dfe3a0f67d)
+![add-osm](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/add-osm.png)
 
 # Add center point based on chosen coordinates
 Our chosen coordinates are the coordinates provided by Wikipedia/[GeoHack](https://geohack.toolforge.org/geohack.php?pagename=Allegheny_County_Courthouse&params=40.4384_N_79.9961_W_region:US-PA_type:landmark) for the Allegheny County Courthouse in Pittsburgh:
@@ -44,7 +44,7 @@ Our chosen coordinates are the coordinates provided by Wikipedia/[GeoHack](https
 
 Navigate to `Layer -> Create Layer -> New GeoPackage Layer...`
 
-![new-gpkg-layer](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/271dca2c-7d4f-4940-9c99-e6945d744eda)
+![new-gpkg-layer](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/new-gpkg-layer.png)
 
 In the resulting New GeoPackage Layer dialog:
 1. Click the three dots next to the Database field and choose where to save the file. I choose `center-geo.gpkg` as my naming convention to identify that this layer will be in a Geographic Coordinate Reference System (CRS)
@@ -64,19 +64,19 @@ There should now be a new layer in your project called center-geo, located in th
 ![center-geo-layer](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/center-geo-layer.png)
 
 With the center-geo layer selected, navigate to the [Toolbar](https://docs.qgis.org/3.28/en/docs/training_manual/basic_map/overview.html#ls-an-overview-of-the-interface):
-- Click on Toggle Editing ![toggle-editing](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/eccb6f29-de9a-4129-88e0-2579d592a36a), which will allow us to edit the layer
-- Click on Add Point Feature ![add-point-feature](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/fbb8f377-c745-4cb5-86ca-bbedfc78842f)
+- Click on Toggle Editing ![toggle-editing](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/mActionToggleEditing.svg), which will allow us to edit the layer
+- Click on Add Point Feature ![add-point-feature](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/mActionCapturePoint.svg)
 - Click anywhere in the Map Canvas (where OSM should be showing a world map) to add a point to the map, and enter 001 in the fid field in the pop-up that appears
-- Click Vertex Tool ![image](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/13277335-2a97-4c42-9f5a-589a90a85f66) and right click on the point that was just created
+- Click Vertex Tool ![vertex-tool](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/mActionVertexToolActiveLayer.svg) and right click on the point that was just created
 
 This will open up the Vertex Editor in the lower left side of the QGIS application: 
 
 ![vertex-editor](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/vertex-editor.png)
 
 - Paste in the coordinates for Pittsburgh referenced above
-- Click Save Layer Edits ![save-all-edits](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/e06f4a00-d502-4bcc-a422-144f05d7596c)
+- Click Save Layer Edits ![save-all-edits](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/mActionSaveAllEdits.svg)
 - Click Toggle Editing again to turn off editing
-- Zoom in on the map and click Zoom To Layer ![zoom-to-layer](https://github.com/shankscs2/cs2-qgis-tutorials/assets/152224802/b68d3834-093c-41d3-b8fa-0fdef5e4faa7) to center the Map Canvas on the center point
+- Zoom in on the map and click Zoom To Layer ![zoom-to-layer](https://github.com/shankscs2/cs2-qgis-tutorials/blob/main/img/mActionZoomToLayer.svg) to center the Map Canvas on the center point
 
 We now have a center point at the exact coordinates we want. In the next section of the tutorial, we will reproject the center and create buffers for the playable and total areas of the map. 
 
