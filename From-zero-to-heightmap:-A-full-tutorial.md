@@ -102,9 +102,9 @@ Now we will find the specific local projected CRS needed by our USGS DEM tiles w
 
 > Each tile is distributed in the UTM Zone in which it lies.
 
-All USGS 3DEP one-meter DEM tiles are conformed spatially to NAD83 for the specific UTM Zone in which a given tile lies. We alread know our UTM Zone is `17N`, so now we have all the information we need to find our ideal CRS for Pittsburgh.
+All USGS 3DEP one-meter DEM tiles are conformed spatially to NAD83 for the specific UTM Zone in which a given tile lies. We already know our UTM Zone is `17N`, so now we have all the information we need to find our ideal CRS for Pittsburgh.
 
-A quick [epsg.io search](https://epsg.io/?q=NAD83+UTM+Zone+17N) for `NAD83 UTM Zone 17` gives us [EPSG:26917](https://epsg.io/26917) "NAD83 / UTM zone 17N"
+A quick [epsg.io search](https://epsg.io/?q=NAD83+UTM+Zone+17N) for `NAD83 UTM Zone 17N` gives us [EPSG:26917](https://epsg.io/26917) "NAD83 / UTM zone 17N"
 
 If you'd like to double-check that this is the ideal CRS to work in, you can review the product metadata:
 
