@@ -268,8 +268,11 @@ And in the resulting dialog:
 
 If you have followed the steps, you should have a layer called pitt-dem that fits exactly inside of the buffer-total vector layer. Congratulations, you've created the DEM necessary to convert to a heightmap for use in Cities: Skylines II! Now we can get to converting it into the proper format.
 
-# Converting to RAW
-As of the writing of this tutorial, I have had the most luck with converting heightmaps into the RAW format. See [Export DEM to RAW](https://github.com/shankscs2/cs2-qgis-tutorials/wiki/Export-DEM-to-RAW) for instructions on how to export to RAW. 
+# Converting to PNG
+Your DEM should be exported as an unsigned 16-bit (UInt16) PNG. The resolution of the in-game terrain is 3.5m x 3.5m in the playable area, and 14m x 14m for the world area. As a result, both of the heightmaps that you export should be 4096x4096:
+
+$14336 / 3.5 = 4096$
+$ 57344 / 14 = 4096$
 
 # Creating an overlay
 Rick click the OpenStreetMap layer in the Layers panel and select Export -> Save As. In the resulting dialog:
