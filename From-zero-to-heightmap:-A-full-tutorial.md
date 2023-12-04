@@ -290,13 +290,13 @@ Additional command-line parameters explanation:
 
 ### Sample properly formed command line parameters:
 
-```
+```cmd
 -scale 0 4096 0 65535 -outsize 4096 4096 -r cubic
 ```
 
 ### Sample if DEM does not have sufficient minimum elevation
 
-```
+```cmd
 scale -100 3996 0 65535 -outsize 4096 4096 -r cubic
 ```
 
