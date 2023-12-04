@@ -289,10 +289,16 @@ Additional command-line parameters explanation:
 - `[resampling_method]` should be one of the options available in QGIS. I have been using `cubic` with good results, however I encourage you to read about each of the methods, the sames of which can be found [here](https://docs.qgis.org/3.28/en/docs/user_manual/working_with_raster/georeferencer.html#define-the-resampling-method).
 
 ### Sample properly formed command line parameters:
-`-scale 0 4096 0 65535 -outsize 4096 4096 -r cubic`
+
+```
+-scale 0 4096 0 65535 -outsize 4096 4096 -r cubic
+```
 
 ### Sample if DEM does not have sufficient minimum elevation
-`scale -100 3996 0 65535 -outsize 4096 4096 -r cubic`
+
+```
+scale -100 3996 0 65535 -outsize 4096 4096 -r cubic
+```
 
 # Creating an overlay
 Rick click the OpenStreetMap layer in the Layers panel and select Export -> Save As. In the resulting dialog:
