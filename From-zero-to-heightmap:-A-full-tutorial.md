@@ -272,7 +272,21 @@ If you have followed the steps, you should have a layer called pitt-dem that fit
 Your DEM should be exported as an unsigned 16-bit (UInt16) PNG. The resolution of the in-game terrain is 3.5m x 3.5m in the playable area, and 14m x 14m for the world area. As a result, both of the heightmaps that you export should be 4096x4096:
 
 $14336 / 3.5 = 4096$
-$ 57344 / 14 = 4096$
+
+$57344 / 14 = 4096$
+
+QGIS natively supports exporting DEMs to PNG through the Raster -> Conversion -> Translate (Convert Format...) option in the Menu Bar. In the Translate (Convert Format) dialog box:
+1. Ensure the Input layer selected is the one you wish to export
+2. Add `-scale [min] [max] 0 65535 -outsize 4096 4096 -r [resampling_method]` to the Additional command-line parameters field
+3. Change Output data type to `UInt16`
+4. Select a location to save the file
+5. Optionally, uncheck Open output file after running algorithm. The resulting heightmap will have no geospatial information, so it isn't necessary to keep in QGIS
+6. Click OK
+
+## 
+Additional command-line parameters explanation:
+- `[min]` and `[max]` should be replace with two numbers that cover a 4096 wide range. In our case, 0 4096 works because our map has its lowest elevation point at ~200m. This leaves plenty of room for tunnels below the terrain. In a case where the lowest elevation is less than ~100m, I recommend something like -100 3996 which should effectively raise your heightmap by 100 meters. 
+- `[resampling_method]` should be one of the options available in QGIS. I have been using `cubic` with good results, however I encourage you to read about each of the methods, the sames of which can be found [here](https://docs.qgis.org/3.28/en/docs/user_manual/working_with_raster/georeferencer.html#define-the-resampling-method).
 
 # Creating an overlay
 Rick click the OpenStreetMap layer in the Layers panel and select Export -> Save As. In the resulting dialog:
