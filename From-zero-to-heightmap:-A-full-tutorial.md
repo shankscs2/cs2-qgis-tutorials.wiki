@@ -285,7 +285,7 @@ QGIS natively supports exporting DEMs to PNG through the Raster -> Conversion ->
 
 ## 
 Additional command-line parameters explanation:
-- `[min]` and `[max]` should be replace with two numbers that cover a 4096 wide range. In our case, 0 4096 works because our map has its lowest elevation point at ~200m. This leaves plenty of room for tunnels below the terrain. In a case where the lowest elevation is less than ~100m, I recommend something like -100 3996 which should effectively raise your heightmap by 100 meters. 
+- `[min]` and `[max]` should be replaced with two numbers that cover a 4096 wide range. In our case, 0 4096 works because our map has its lowest elevation point at ~200m. This leaves plenty of room for tunnels below the terrain. In a case where the lowest elevation is less than ~100m, I recommend something like -100 3996 which should effectively raise your heightmap by 100 meters. 
 - `[resampling_method]` should be one of the options available in QGIS. I have been using `cubic` with good results, however I encourage you to read about each of the methods, the sames of which can be found [here](https://docs.qgis.org/3.28/en/docs/user_manual/working_with_raster/georeferencer.html#define-the-resampling-method).
 
 # Creating an overlay
