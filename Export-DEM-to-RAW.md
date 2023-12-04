@@ -1,3 +1,7 @@
+>[!IMPORTANT]
+> Exporting to RAW is no longer required, however I am choosing to leave this here as an example of how to set up a Python script in QGIS. See [Converting to PNG](https://github.com/shankscs2/cs2-qgis-tutorials/wiki/From-zero-to-heightmap:-A-full-tutorial#converting-to-png) for natively supported QGIS export.
+
+
 # Script
 
 ```python
